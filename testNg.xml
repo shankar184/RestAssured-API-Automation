@@ -1,0 +1,22 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="APITestSuite">
+    <!-- Global parameters (can be injected into tests via @Parameters) -->
+    <parameter name="env" value="qa"/>
+    <parameter name="baseUrl" value="https://reqres.in"/>
+    <parameter name="basePath" value="/api"/>
+
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <!-- Add your custom listeners here -->
+<!--        <listener class-name="org.testng.reporters.EmailableReporter"/>-->
+    </listeners>
+    <test name="APITests">
+        <classes>
+            <class name="tests.CreateUserTest"/>
+            <class name="tests.LoginTest"/>
+            <class name="tests.DeleteUserTest"/>
+            <class name="tests.UpdateUserTest"/>
+            <class name="tests.UserApiTest"/>
+        </classes>
+    </test>
+</suite>
