@@ -40,8 +40,14 @@ public class UserApiTest extends BaseTest {
                 statusCode(200).
                 body("page", equalTo(2))
                 .body("data", not(empty()));
+    }
 
-
+    @Test
+    @Description("GET a non-existing user returns 404")
+    public void userNotFound(){
+        given().
+                when().get("/users/23").
+                then().statusCode(404);
     }
 
 
