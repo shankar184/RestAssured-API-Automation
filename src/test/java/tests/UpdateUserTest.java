@@ -14,8 +14,8 @@ public class UpdateUserTest extends BaseTest {
     @Test
     @Description("PUT updates replaces resource fields")
     public void updateUser(){
-        given().
-                body(Map.of("name","neo","job","leader"))
+        given().spec(BASE_SPEC)
+                . body(Map.of("name","neo","job","leader"))
                 .when().put("/users/2")
                 .then()
                 .statusCode(200)
@@ -25,7 +25,7 @@ public class UpdateUserTest extends BaseTest {
     @Test
     @Description("PATCH partially updates fields")
     public void patchUpdateUser() {
-        given()
+        given().spec(BASE_SPEC)
                 .body(Map.of("job", "the one"))
                 .when()
                 .patch("/users/2")

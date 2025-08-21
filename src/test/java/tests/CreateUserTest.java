@@ -30,7 +30,7 @@ public class CreateUserTest extends BaseTest {
         UserCreateRequest request = new UserCreateRequest("neo", "leader");
 
         Response resp =
-                given()
+                given().spec(BASE_SPEC)
                         .body(request)
                         .when()
                         .post("/users")

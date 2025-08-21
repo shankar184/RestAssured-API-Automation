@@ -18,7 +18,7 @@ public class LoginTest extends BaseTest {
         LoginRequest req = new LoginRequest("eve.holt@reqres.in", "cityslicka");
 
         LoginResponse res =
-                given()
+                given().spec(BASE_SPEC)
                         .body(req)
                         .when()
                         .post("/login")
@@ -36,7 +36,7 @@ public class LoginTest extends BaseTest {
     public void loginFail() {
         LoginRequest bad = new LoginRequest("peter@klaven", null);
 
-        given()
+        given().spec(BASE_SPEC)
                 .body(bad)
                 .when()
                 .post("/login")

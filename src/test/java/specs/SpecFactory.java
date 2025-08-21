@@ -20,6 +20,8 @@ public class SpecFactory {
         return new RequestSpecBuilder()
                 .setBaseUri(baseUrl)
                 .setBasePath(basePath)
+                .addHeader("x-api-key", ConfigLoader.get("reqres.api.key"))
+
                 .setContentType(ContentType.JSON)
                 .log(LogDetail.METHOD)
                 .log(LogDetail.URI)

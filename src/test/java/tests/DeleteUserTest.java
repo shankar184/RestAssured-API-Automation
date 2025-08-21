@@ -10,7 +10,7 @@ public class DeleteUserTest extends BaseTest {
     @Test
     @Description("DELETE should return 204 for success")
     public void deleteUser() {
-        given()
+        given().spec(BASE_SPEC)
                 .when()
                 .delete("/users/2")
                 .then()
